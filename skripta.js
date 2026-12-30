@@ -61,3 +61,22 @@ document.getElementById('deli').addEventListener('click', async () => {
     if (err.name !== 'AbortError') sporocilo.textContent = `Kopiraj povezavo: ${url}`;
   }
 });
+
+// ===== DELJENJE STRANI =====
+const naslovStrani = document.querySelector('meta[property="og:url"]').content;
+const deliSplosno = document.getElementById('deli-splosno');
+if (navigator.share) {
+  deliSplosno.hidden = false;
+  deliSplosno.addEventListener('click', () => {
+    navigator.share({ title: document.title, text: 'Pomagaj ustaviti zakon za mučenje živali.', url: naslovStrani }).catch(() => {});
+  });
+}
+document.getElementById('kopiraj').addEventListener('click', async () => {
+  const odziv = document.getElementById('kopiraj-odziv');
+  try {
+    await navigator.clipboard.writeText(naslovStrani);
+    odziv.textContent = 'Povezava je kopirana.';
+  } catch {
+    odziv.textContent = `Kopiraj povezavo: ${naslovStrani}`;
+  }
+});

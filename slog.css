@@ -78,12 +78,15 @@ section{padding:clamp(56px,8vw,120px) var(--rob)}
 .akcija+.akcija{margin-top:clamp(16px,2vw,32px)}
 .akcija.prostovoljec{background:var(--rumena)}
 .akcija.podpis{background:var(--krem)}
+.akcija.deli-stran{background:var(--zajbelj)}
+.deli-stran .gumbi{margin-top:28px}
+[hidden]{display:none!important}
 .akcija>img{width:100%;max-height:440px;object-fit:contain}
 .akcija h3{font-size:clamp(28px,4.2vw,60px);line-height:1.08;margin-bottom:20px}
 .akcija>div:not(.deli)>p{font-size:20px}
 .akcija>div:not(.deli)>p+p{margin-top:14px}
 .vloge{margin:10px 0 28px;padding-left:22px;font-size:20px}.vloge li{padding:5px 0}
-.akcija #pridruzi-odziv{margin-top:12px;font-weight:700}
+.akcija #pridruzi-odziv,.akcija #kopiraj-odziv{margin-top:12px;font-weight:700}
 .drobno:empty{display:none}
 .akcija>.koraki,.akcija>.deli{grid-column:1/-1}
 .koraki{list-style:none;counter-reset:k;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:32px clamp(24px,3.5vw,56px)}
@@ -110,7 +113,7 @@ footer{background:var(--zelena);color:var(--rumena);padding:clamp(48px,6vw,88px)
 @media(max-width:760px){
   .uvod-besedilo,.naslov,.akcija,.se,.koraki{grid-template-columns:minmax(0,1fr)}
   .akcija>img{max-height:260px}
-  .prostovoljec .gumb{width:100%}
+  .prostovoljec .gumb,.deli-stran .gumb{width:100%}
   .uvod .gumbi,.deli .gumb,.deli .gumbi{width:100%}
   .uvod-slika{width:118vw}
   .koraki li::before{font-size:72px}
