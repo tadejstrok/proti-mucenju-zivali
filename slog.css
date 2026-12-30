@@ -80,6 +80,9 @@ section{padding:clamp(56px,8vw,120px) var(--rob)}
 .akcija.podpis{background:var(--krem)}
 .akcija.deli-stran{background:var(--zajbelj)}
 .deli-stran .gumbi{margin-top:28px}
+.kopiraj-oznaka{display:block;font-weight:700;margin:24px 0 8px}
+.kopiraj{display:flex;gap:8px;max-width:640px}
+.kopiraj input{flex:1;min-height:56px;padding:10px 16px;border:3px solid var(--zelena);border-radius:6px;background:var(--krem);color:var(--zelena);font:inherit;text-overflow:ellipsis}
 [hidden]{display:none!important}
 .akcija>img{width:100%;max-height:440px;object-fit:contain}
 .akcija h3{font-size:clamp(28px,4.2vw,60px);line-height:1.08;margin-bottom:20px}
@@ -114,6 +117,7 @@ footer{background:var(--zelena);color:var(--rumena);padding:clamp(48px,6vw,88px)
   .uvod-besedilo,.naslov,.akcija,.se,.koraki{grid-template-columns:minmax(0,1fr)}
   .akcija>img{max-height:260px}
   .prostovoljec .gumb,.deli-stran .gumb{width:100%}
+  .kopiraj{flex-direction:column}
   .uvod .gumbi,.deli .gumb,.deli .gumbi{width:100%}
   .uvod-slika{width:118vw}
   .koraki li::before{font-size:72px}

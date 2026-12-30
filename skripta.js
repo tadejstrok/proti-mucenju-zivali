@@ -71,12 +71,17 @@ if (navigator.share) {
     navigator.share({ title: document.title, text: 'Pomagaj ustaviti zakon za mučenje živali.', url: naslovStrani }).catch(() => {});
   });
 }
+const poljePovezava = document.getElementById('povezava');
+poljePovezava.addEventListener('focus', () => poljePovezava.select());
 document.getElementById('kopiraj').addEventListener('click', async () => {
   const odziv = document.getElementById('kopiraj-odziv');
+  poljePovezava.focus();
+  poljePovezava.select();
+  let uspelo = true;
   try {
-    await navigator.clipboard.writeText(naslovStrani);
-    odziv.textContent = 'Povezava je kopirana.';
+    await navigator.clipboard.writeText(poljePovezava.value);
   } catch {
-    odziv.textContent = `Kopiraj povezavo: ${naslovStrani}`;
+    uspelo = document.execCommand('copy');
   }
+  odziv.textContent = uspelo ? 'Povezava je kopirana.' : 'Povezava je označena. Kopiraj jo s Ctrl+C ali z dolgim pritiskom.';
 });
